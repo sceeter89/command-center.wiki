@@ -15,11 +15,13 @@ To develop custom sensor or motor you need to create a yapsy-plugin, which basic
 
 Generally `command_center` will "swallow" all exceptions thrown in sensor/motor, log them and eventually disable plugin 
 if it does not work properly. There are two exceptions:
+
 1. If you press Ctrl+C, then `command_center` will shutdown gracefully, so you may kill it from console.
 1. If, for some reason, you really want application to stop (probably due to some hardware failure, or alert) you can
    throw `TerminateApplication` error which will force application to stop.
 
 Shutdown procedure is as follows:
+
 1. Finish current loop
 1. Set `termination` _built-in_ sensor
 1. Execute final loop only for motors declared as _last chance_. When you declare such a motor please notice, that in
