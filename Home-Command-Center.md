@@ -6,6 +6,7 @@ Service consists of:
 * Sensors
 * Motors
 
+## Sensors
 *Sensor* - is basically anything that collects some information from environment. For instance it might be code that reads temperature from 1-wire thermometer or humidity from hygrometer. There are two types of sensors: _custom_ and _built-in_. Custom sensors are pluggable via [Yapsy](http://yapsy.sourceforge.net) library, and should be put in `plugins/sensors` directory. For details on developing your own sensor take a look at _Development_ section.
 
 Below you will find list of all _built-in_ sensors:
@@ -23,5 +24,6 @@ Below you will find list of all _built-in_ sensors:
   * `average_loop_time` - average loop duration in seconds
   * `errors` - dictionary where keys are plugin keys, and values are lists of thrown exceptions by those plugins
 
+## Motors
 *Motor* - motor is a plugin, that basing on current sensors' state and own internal state, should perform some actions.
 For example when temperature remains too high, air conditioner might be turned on to drop it. Motors are loaded similarly to sensors - using [Yapsy](http://yapsy.sourceforge.net), and reside in `plugins/motors` directory. There are no built-in motors.
