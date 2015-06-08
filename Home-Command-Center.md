@@ -17,6 +17,7 @@ Below you will find list of all _built-in_ sensors:
   ```
   (terminator's key, terminator's type name, reason string)
   ```
+  If termination is user-initiated (i.e. user pressed Ctrl+C) then reason is set to: "User interruption", and terminator is set to `None`.
 * `runtime` - is a dictionary containing technical information about application. Following keys are available:
   * `start_time` - datetime object when application was launched
   * `loop_counter` - counter incremented with every loop of service
