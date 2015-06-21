@@ -11,6 +11,17 @@ To run application without any plugins, necessary prerequisites are:
 Each plugin may introduce it's own dependencies, so please consult it's documentation about deployment and runtime dependencies.
 
 # Deploying
+To start using Command Center you need to complete following steps:
+
+1. Clone repository to /etc/command_center (or choose other, arbitrary path)
+1. Ensure all application's requirements are met
+1. Remove or add any plugins you want and ensure plugins dependencies and configuration is fully performed
+1. If you want to start Command Center via `supervisord` then copy `command_center.conf` from `./supervisor/` to `/etc/supervisor/conf.d/`
+1. Start application either by running `sudo python3 command_center.py` in app's directory, or by reloading supervisor
+   ```bash
+   sudo supervisorctl reread
+   sudo supervisorctl update
+   ```
 
 # Architecture
 As mentioned above, main components of application are: sensors and motors.
