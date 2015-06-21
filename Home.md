@@ -18,10 +18,10 @@ To start using Command Center you need to complete following steps:
 1. Remove or add any plugins you want and ensure plugins dependencies and configuration is fully performed
 1. If you want to start Command Center via `supervisord` then copy `command_center.conf` from `./supervisor/` to `/etc/supervisor/conf.d/`
 1. Start application either by running `sudo python3 command_center.py` in app's directory, or by reloading supervisor
-   ```
+   '''
    sudo supervisorctl reread
    sudo supervisorctl update
-   ```
+   '''
 
 # Architecture
 As mentioned above, main components of application are: sensors and motors.
