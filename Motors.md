@@ -23,7 +23,7 @@ This motor sends e-mails to all configured recipients every time any of these si
 Furthermore, if system is in *holiday mode* then additional recipients will be notified as well.
 
 ## Requirements
-Plugin will attempt to launch `/usr/bin/fswebcam` to capture still image from attached webcam. Any errors will be ignored, so it not necessary to plug webcam nor to have this application installed. Presence of any of mentioned plugins is optional.
+Plugin will attempt to launch `/usr/bin/fswebcam` to capture still image from attached webcam. Any errors will be ignored, so it not necessary to plug webcam nor to have this application installed. Presence of any of mentioned prerequisites is optional.
 
 ## Configuration
 You should copy file from `./config/email.ini` to `/etc/command_center/email.ini` and edit it according to following hints:
@@ -42,11 +42,38 @@ If you decide to keep configuration not in `/etc/command_center` please update p
 This is simple plugin that dumps entire system state to `logging.debug` every 20 loops.
 
 # LED
+Following motors contain logic that control different LEDs indicating important system states.
 
 ## Red
+* OFF: System is running, and there is no alarm alert
+* ON: System is not running (terminated either by some plugin or Ctrl+C)
+* BLINK: Alarm is on alert
 
 ## Yellow
+* OFF: There are no warnings, and system does not require manual intervention
+* ON: Some plugins were disabled due to exceeded number of unhandled exceptions. One should manually verify what might have cause it (for example Forecast plugin might get disabled due to lack of internet connectivity), fix stuff and restart application.
+* BLINK: there are two ways yellow LED blinks:
+  * Three rapid blinks, then longer pause - that indicates that temperature inside box (in which all components are stored) is too high and impose risk of corrupting device
+  * One blink one pause - indicates that temperature in room exceeds defined limits (i.e. less than 16 or more than 28 Celsius degrees).
 
 ## Green
+* OFF: System is not running
+* ON: System is running
+* BLINK: In next 9 hours risk of rain is higher than defined threshold (i.e. 10%)
 
 # SMS notifier
+This motor sends SMS messages to all configured recipients every time any of these situations occurs:
+* `alarm` sensor is in *alert* state, or it quits this state
+* `alarm` sensor is disarmed while system is in *holiday mode* or gets back armed
+
+Furthermore, if system is in *holiday mode* then additional recipients will be notified as well.
+
+Motor uses GMSService API to send messages so internet connection is required. If there is no alarm sensor, than no exception will be thrown, but no action will be taken ever.
+
+## Configuration
+You should copy file from `./config/sms.ini` to `/etc/command_center/sms.ini` and edit it according to following hints:
+1. `api_urls` - address of REST API service exposed by GSMService
+1. `username` - username configured to consume API
+1. `password` - password configured to consume API
+1. `recipients` - semicolon (;) separated list of phone numbers that will always be notified
+1. `holiday_recipients` - semicolon (;) separated list of phone numbers, that will be additionally notified once system is in *holiday mode*
