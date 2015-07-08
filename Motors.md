@@ -72,6 +72,7 @@ Motor uses GMSService API to send messages so internet connection is required. I
 
 ## Configuration
 You should copy file from `./config/sms.ini` to `/etc/command_center/sms.ini` and edit it according to following hints:
+
 1. `api_urls` - address of REST API service exposed by GSMService
 1. `username` - username configured to consume API
 1. `password` - password configured to consume API
