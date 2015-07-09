@@ -68,14 +68,28 @@ There are two variables to adjust in `hygrometer.py` to run properly:
 ```
 
 # Barometer
+Barometer sensor reads information from [BMP180](http://www.bosch-sensortec.com/en/homepage/products_3/environmental_sensors_1/bmp180_1/bmp180) device.
 
 ## Requirements
+For sensor to run properly you need to clone this Adafruit [repository](https://github.com/adafruit/Adafruit-Raspberry-Pi-Python-Code) to `/usr/src/` directory. If you choose another directory, please update path in file `barometer.py`:
+```python
+PRESSURE_READ_CMD = '/usr/src/Adafruit-Raspberry-Pi-Python-Code/Adafruit_BMP085/pressure_reader.py'
+```
+Copy file from `./tools/pressure_reader.py` to `/usr/src/Adafruit-Raspberry-Pi-Python-Code/Adafruit_BMP085/`, and your ready to go.
 
 ## Configuration
+No further configuration is required.
 
 ## Output state
+Apart from atmospheric pressure, sensor outputs temperature read from barometer. As barometer is stored inside my box, temperature might be used to prevent box from overheating.
 
 ```json
+{
+   "value": 1018,
+   "unit": "hectopascal",
+   "unit_symbol": "hPa",
+   "internal_temperature": 26.5
+}
 ```
 
 # Weather forecast
