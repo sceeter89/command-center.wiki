@@ -122,7 +122,7 @@ Readings units are as follows. All values are integers.
 
 ```json
 {
-   "current': {
+   "current": {
       "cloud_cover": 23,
       "humidity": 33,
       "temperature": 20,
@@ -137,8 +137,16 @@ Readings units are as follows. All values are integers.
          "humidity": 32,
          "cloud_cover": 5,
          "visibility": 80
-      }
-...
+      },
+      {
+         "chance_of_rain": 2,
+         "temperature": 28,
+         "felt_temperature": 33,
+         "humidity": 32,
+         "cloud_cover": 5,
+         "visibility": 80
+      },
+      ...
    ]
 }
 
