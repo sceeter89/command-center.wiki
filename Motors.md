@@ -1,5 +1,6 @@
 # LCD Display
 This motor controls LCD Display 2 lines, 20 characters each: `LCD-AC-2002A-BIW negative blue`. It collects information from various sensors, but all of them are optional. Used sensors are:
+
 * `now` - first line is current date and time.
 * `termination` - if application is about to terminate, display presents reason, why it application has terminated: either "Closed by user." if termination is due to user interruption, or key of plugin that requested shut down procedure.
 * [optional] `alarm` - if alarm is armed, then display's backlight is turned off. Once alarm is disarmed it goes on.
@@ -17,9 +18,11 @@ All you need to do is to properly set Raspberry Pi GPIO pins, starting from `PIN
 
 # E-Mail sender
 This motor sends e-mails to all configured recipients every time any of these situations occurs:
+
 * [optional] `alarm` sensor is in *alert* state, or it quits this state
 * [optional] `alarm` sensor is disarmed while system is in *holiday mode* or gets back armed
 * Application is in `termination` state
+
 Furthermore, if system is in *holiday mode* then additional recipients will be notified as well.
 
 ## Requirements
@@ -27,6 +30,7 @@ Plugin will attempt to launch `/usr/bin/fswebcam` to capture still image from at
 
 ## Configuration
 You should copy file from `./config/email.ini` to `/etc/command_center/email.ini` and edit it according to following hints:
+
 1. `smtp` - address of SMTP server to use
 1. `username` - user name used to log in SMTP server
 1. `password` - password used to log in SMTP server
