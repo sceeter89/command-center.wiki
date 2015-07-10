@@ -93,12 +93,53 @@ Apart from atmospheric pressure, sensor outputs temperature read from barometer.
 ```
 
 # Weather forecast
+Weather forecast sensor reads information provided by http://www.worldweatheronline.com/ service. 
 
 ## Requirements
+To run sensor correctly, internet connection is required.
 
 ## Configuration
+You should copy file from `./config/weather.ini` to `/etc/command_center/weather.ini` and edit it according to following hints:
+
+1. `api_url` - address of worldweatheronline API service. On the moment of writing it's: http://api.worldweatheronline.com/free/v2/weather.ashx
+1. `location_query` - location for which weather will be checked. In form "city,country", e.g. Cracow,Poland
+1. `api_key` - your API key generated via worldweatheronline portal
 
 ## Output state
+Output state consists of two parts:
+
+1. Containing information about current weather
+1. Containing forecast for next 8 readings, entries interval is 3 hours, so it makes 24h ahead.
+
+Readings units are as follows. All values are integers.
+
+* cloud_cover - percent
+* humidity - percent
+* temperature - Celsius degrees
+* felt_temperature - Celsius degrees
+* visibility - percent
+* chance_of_rain - percent
 
 ```json
+{
+   "current': {
+      "cloud_cover": 23,
+      "humidity": 33,
+      "temperature": 20,
+      "felt_temperature": 24,
+      "visibility": 76
+   },
+   "forecast": [
+      {
+         "chance_of_rain": 2,
+         "temperature": 28,
+         "felt_temperature": 33,
+         "humidity": 32,
+         "cloud_cover": 5,
+         "visibility": 80
+      }
+...
+   ]
+}
+
 ```
